@@ -24,6 +24,30 @@
           "value": "猜想将量子熵不等式的违反与一个具体的四顶点构形联系起来。每个违反互信息单配性的图态都有一个局部 Clifford 等价表示，其中含有四量子比特 GHZ 态对应的诱导四星。"
         }
       },
+      "review": {
+        "boundary_cases": "For small n the universal implication is vacuous when no disjoint MMI witness exists, while the three singleton outer parts force three distinct leaves and the generalized-star edge conditions force the centre to contain an adjacent vertex.",
+        "correspondence": {
+          "conclusion": "The target supplies a finite ordered list of local complementations, a centre and three distinct leaves forming an induced claw, and the singleton-part generalized-star predicate with all other vertices in the centre.",
+          "correspondence": "For English, formula-render-0899 records six statement formulas and seven assumption formulas, all with empty warnings. For Chinese it records six statement formulas and seven assumption formulas, also with empty warnings. The displayed inequality is identical in both locales and has the same strict direction as Lean.",
+          "definitions": "Lean defines local complementation by toggling adjacency exactly for distinct pairs of neighbours, entropy as the rank of the adjacency cut over ZMod 2, and generalized-star parts with nonemptiness, disjointness, coverage, no cross-part edges and a centre edge.",
+          "hypotheses": "The target quantifies every natural number n and every SimpleGraph (Fin n), then assumes an existential triple of pairwise disjoint Finsets satisfying the strict reverse MMI inequality.",
+          "reviewer": "site-review-ROul58d8qX-eX7TQj7cq-z4rO0OcD-L8opvJ0zSWxFE",
+          "scope": "This review covers the registered conjecture and its fixed upstream proof. The six other open questions from the same paper remain separate, with coordinates in §4.4 Observation 8, §4.4 Observation 9, §5 pp. 32–36 and the source-audit list.",
+          "source_statement": "The paper source at §4.4, Conjecture 1, and the immediately preceding §4.3.2 paragraph give the LC-equivalent graph, induced four-star and generalized-star partition. The archive records the K4 notation as the induced K_{1,3} four-star reading used by the frozen target."
+        },
+        "dependencies": "Target.lean imports Mathlib and reproduces the fixed helper definitions. Solution.lean imports the target and the fixed declaration at revision 60e05b8f00446405fcf3d4251896a4c004852ef7, with the full revision SHA on its first line.",
+        "domains": "The graph domain is every finite simple undirected graph represented as SimpleGraph (Fin n); cut matrices use finite subtype indices and ZMod 2, matching the paper's F_2 rank convention.",
+        "evidence": {
+          "audit_sha256": "ba4716b7a9de82cc351b4b49635a60e50cfaf23e5f003b762bf1e0b5c6b2a6de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d38a60157b567d2dbeb66ea75fc676894c8b633be06566d1eefa88d2c8d45861"
+        },
+        "nonvacuity": "The four-vertex claw itself has a strict MMI violation on its three singleton leaves: each of the seven relevant nonempty proper subsystem cuts has binary rank one, giving 3 < 4. The fixed theorem covers all finite graphs, and its CI verification remains pending.",
+        "preparer": "site-publication-ab17bfbd120bcdfff351948cd6ffea77372fbcb2",
+        "reviewer": "site-review-ROul58d8qX-eX7TQj7cq-z4rO0OcD-L8opvJ0zSWxFE",
+        "source_sha256": "fc5f0d831e4302d56476b634dd1feb9615e01d127424b7021d67cd3204d993d6",
+        "target_digest": "310b24ecdd831b97844c81fdf9ca654e3705b09760b7e2663434b4d7ee1c0334"
+      },
       "source": {
         "authors": [
           "Jesus Fuentes",
@@ -37,7 +61,7 @@
         "revision": "ab17bfbd120bcdfff351948cd6ffea77372fbcb2",
         "sha256": "fc5f0d831e4302d56476b634dd1feb9615e01d127424b7021d67cd3204d993d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "310b24ecdd831b97844c81fdf9ca654e3705b09760b7e2663434b4d7ee1c0334"
     }
   }

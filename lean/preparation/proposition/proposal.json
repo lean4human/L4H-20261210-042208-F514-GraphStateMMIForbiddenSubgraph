@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph whose graph state $\\lvert G\\rangle$ violates monogamy of mutual information (MMI). The conjecture asserts that a finite sequence of local complementations transforms $G$ into a graph $H$ containing an induced four-vertex star $K_{1,3}$, and that $H$ is a generalized star for some partition of its vertex set.\n\nIn the partition described by the authors, the three leaves of the induced star form the three singleton outer parts, and all other vertices form the central part.",
+      "id": "source-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), fuentesMMIViolates G →\n    ∃ (s : List (Fin n)) (c i j k : Fin n),\n      fuentesMMIIsClaw (fuentesMMILocalComplementSeq G s) c i j k ∧\n        fuentesMMIIsGeneralizedStar (fuentesMMILocalComplementSeq G s)\n          (Finset.univ \\ {i, j, k}) ![{i}, {j}, {k}]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $A\\subseteq V(G)$, the entropy $S_G(A)$ of that qubit subsystem is the rank over $\\mathbb{F}_2$ of the adjacency submatrix with rows in $A$ and columns in $V(G)\\setminus A$.\n\nA violation of MMI means there exist pairwise disjoint $I,J,K\\subseteq V(G)$ for which\n\n$$S_G(I\\cup J)+S_G(I\\cup K)+S_G(J\\cup K)< S_G(I)+S_G(J)+S_G(K)+S_G(I\\cup J\\cup K).$$\n\nLocal complementation at a vertex toggles adjacency for each pair of distinct neighbors of that vertex.",
+      "id": "entropy-and-local-complementation",
+      "lean_fragment": "def fuentesMMILocalComplement {V : Type} (G : SimpleGraph V) (v : V) : SimpleGraph V where\n  Adj a b := a ≠ b ∧ (G.Adj a b ↔ ¬ (G.Adj v a ∧ G.Adj v b))\n  symm := ⟨fun _ _ h => ⟨h.1.symm, by rw [G.adj_comm, and_comm]; exact h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- Local complementation at the vertices of `s`, in order. -/\ndef fuentesMMILocalComplementSeq {V : Type} (G : SimpleGraph V) (s : List V) : SimpleGraph V :=\n  s.foldl fuentesMMILocalComplement G\n\n/-- `c` is adjacent to `i`, `j`, `k`, which are distinct and pairwise non-adjacent. -/\ndef fuentesMMIIsClaw {V : Type} (G : SimpleGraph V) (c i j k : V) : Prop :=\n  G.Adj c i ∧ G.Adj c j ∧ G.Adj c k ∧ i ≠ j ∧ i ≠ k ∧ j ≠ k ∧\n    ¬ G.Adj i j ∧ ¬ G.Adj i k ∧ ¬ G.Adj j k\n\nopen Classical in\n/-- The adjacency block of `G` with rows in `A` and columns outside `A`, over `ZMod 2`. -/\nnoncomputable def fuentesMMICut {V : Type} [DecidableEq V] (G : SimpleGraph V) (A : Finset V) :\n    Matrix {x // x ∈ A} {x // x ∉ A} (ZMod 2) :=\n  (G.adjMatrix (ZMod 2)).submatrix Subtype.val Subtype.val\n\n/-- The graph-state entropy of `A` is the rank of the cut matrix (Fuentes et al., Eq. (2.19)). -/\nnoncomputable def fuentesMMIEntropy {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    (A : Finset V) : ℕ :=\n  (fuentesMMICut G A).rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A violation of MMI means there exist pairwise disjoint $I,J,K\\subseteq V(G)$ for which\n\n$$S_G(I\\cup J)+S_G(I\\cup K)+S_G(J\\cup K)< S_G(I)+S_G(J)+S_G(K)+S_G(I\\cup J\\cup K).$$",
+      "id": "mmi-violation",
+      "lean_fragment": "def fuentesMMIViolates {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W) : Prop :=\n  ∃ I J K : Finset W, Disjoint I J ∧ Disjoint I K ∧ Disjoint J K ∧\n    fuentesMMIEntropy G (I ∪ J) + fuentesMMIEntropy G (I ∪ K) + fuentesMMIEntropy G (J ∪ K) <\n      fuentesMMIEntropy G I + fuentesMMIEntropy G J + fuentesMMIEntropy G K +\n        fuentesMMIEntropy G (I ∪ J ∪ K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In an induced four-vertex star, the center is adjacent to three distinct leaves, which are pairwise nonadjacent.\n\nIn a generalized-star partition, the central part and the nonempty outer parts partition the vertex set. No edge joins different outer parts, and each outer part has an edge to the central part.",
+      "id": "induced-star-partition",
+      "lean_fragment": "def fuentesMMIIsClaw {V : Type} (G : SimpleGraph V) (c i j k : V) : Prop :=\n  G.Adj c i ∧ G.Adj c j ∧ G.Adj c k ∧ i ≠ j ∧ i ≠ k ∧ j ≠ k ∧\n    ¬ G.Adj i j ∧ ¬ G.Adj i k ∧ ¬ G.Adj j k\n\nopen Classical in\n/-- The adjacency block of `G` with rows in `A` and columns outside `A`, over `ZMod 2`. -/\nnoncomputable def fuentesMMICut {V : Type} [DecidableEq V] (G : SimpleGraph V) (A : Finset V) :\n    Matrix {x // x ∈ A} {x // x ∉ A} (ZMod 2) :=\n  (G.adjMatrix (ZMod 2)).submatrix Subtype.val Subtype.val\n\n/-- The graph-state entropy of `A` is the rank of the cut matrix (Fuentes et al., Eq. (2.19)). -/\nnoncomputable def fuentesMMIEntropy {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    (A : Finset V) : ℕ :=\n  (fuentesMMICut G A).rank\n\n/-- An MMI violation is a strict reversal of Eq. (2.5) for three pairwise disjoint subsystems. -/\ndef fuentesMMIViolates {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W) : Prop :=\n  ∃ I J K : Finset W, Disjoint I J ∧ Disjoint I K ∧ Disjoint J K ∧\n    fuentesMMIEntropy G (I ∪ J) + fuentesMMIEntropy G (I ∪ K) + fuentesMMIEntropy G (J ∪ K) <\n      fuentesMMIEntropy G I + fuentesMMIEntropy G J + fuentesMMIEntropy G K +\n        fuentesMMIEntropy G (I ∪ J ∪ K)\n\n/-- The generalized-star partition has centre `C` and nonempty, pairwise disjoint outer parts.\nThe outer parts have no edges between them, and each has an edge to `C`. -/\ndef fuentesMMIIsGeneralizedStar {V : Type} [Fintype V] [DecidableEq V] (H : SimpleGraph V)\n    (C : Finset V) {k : ℕ} (P : Fin k → Finset V) : Prop :=\n  (∀ p, (P p).Nonempty) ∧ (∀ p q, p ≠ q → Disjoint (P p) (P q)) ∧ (∀ p, Disjoint C (P p)) ∧\n    C ∪ Finset.univ.biUnion P = Finset.univ ∧\n      (∀ p q, p ≠ q → ∀ x ∈ P p, ∀ y ∈ P q, ¬ H.Adj x y) ∧\n        (∀ p, ∃ x ∈ P p, ∃ c ∈ C, H.Adj x c)\n\n/-- Conjecture 1 of Fuentes, Keeler, Munizzi and Pollack. Every graph state violating MMI admits\na locally equivalent graph with an induced four-star and the associated generalized-star partition.\nThe leaves form singleton outer parts and the other vertices form the centre. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), fuentesMMIViolates G →\n    ∃ (s : List (Fin n)) (c i j k : Fin n),\n      fuentesMMIIsClaw (fuentesMMILocalComplementSeq G s) c i j k ∧\n        fuentesMMIIsGeneralizedStar (fuentesMMILocalComplementSeq G s)\n          (Finset.univ \\ {i, j, k}) ![{i}, {j}, {k}]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab17bfbd120bcdfff351948cd6ffea77372fbcb2",
+  "reading": {
+    "en": {
+      "contribution": "The English request decodes six inline formulas in the statement and seven formulas in the assumptions. KaTeX 0.19.1 reports no warnings for `$G$`, `$\\lvert G\\rangle$`, `$H$`, `$K_{1,3}$`, `$A\\subseteq V(G)$`, `$S_G(A)$`, `$\\mathbb{F}_2$`, `$V(G)\\setminus A$`, `$I,J,K\\subseteq V(G)$`, and the displayed strict MMI inequality. The displayed formula has the same left and right sums as the frozen Lean inequality. Displayed inequality evidence: $$S_G(I\\cup J)+S_G(I\\cup K)+S_G(J\\cup K)< S_G(I)+S_G(J)+S_G(K)+S_G(I\\cup J\\cup K).$$",
+      "credit": "The source conjecture is credited to Jesus Fuentes, Cynthia Keeler, William Munizzi and Jason Pollack. The complete solution is explicitly attributed to D5.S3.Quantum.Entanglement.GraphStateMonogamyForbiddenSubgraph.result at TrureTuring revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The paper states the Forbidden-Subgraph Conjecture in §4.4, after the induced four-star discussion in §4.3.2. This review checks the frozen proposition against that source and the fixed TrureTuring declaration.",
+      "statement": "Let $G$ be a finite simple undirected graph whose graph state $\\lvert G\\rangle$ violates monogamy of mutual information (MMI). The conjecture asserts that a finite sequence of local complementations transforms $G$ into a graph $H$ containing an induced four-vertex star $K_{1,3}$, and that $H$ is a generalized star for some partition of its vertex set.\n\nIn the partition described by the authors, the three leaves of the induced star form the three singleton outer parts, and all other vertices form the central part.",
+      "title": "The Forbidden-Subgraph Conjecture for Monogamy of Mutual Information in Graph States"
+    },
+    "zh": {
+      "contribution": "中文请求解码出的陈述含 G、|G>、H、K_{1,3} 等公式，假设含 A\\subseteq V(G)、S_G(A)、\\mathbb{F}_2、V(G)\\setminus A、I,J,K\\subseteq V(G) 及显示的严格 MMI 不等式。KaTeX 0.19.1 对中文字段逐项无警告，公式含义与冻结 Lean 的割秩和不等式一致。 Displayed inequality evidence: $$S_G(I\\cup J)+S_G(I\\cup K)+S_G(J\\cup K)< S_G(I)+S_G(J)+S_G(K)+S_G(I\\cup J\\cup K).$$",
+      "credit": "原始猜想归于 Jesus Fuentes、Cynthia Keeler、William Munizzi 和 Jason Pollack。完整解答引用 TrureTuring 固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 D5.S3.Quantum.Entanglement.GraphStateMonogamyForbiddenSubgraph.result。",
+      "motivation": "论文第 4.4 节在第 4.3.2 节的诱导四星讨论之后提出禁子图猜想。本审核把冻结命题逐项对回该论文、固定 Lean 声明和请求解码后的中文题面。",
+      "statement": "设 $G$ 为有限无向简单图，其图态 $\\lvert G\\rangle$ 违反互信息单配性（MMI）。猜想断言，经过有限次局部互补后，$G$ 可化为一张含有诱导四顶点星图 $K_{1,3}$ 的图 $H$，且 $H$ 在某个顶点划分下是广义星图。\n\n按作者所述的划分，诱导星图的三片叶子各自构成一个单点外部部分，其余顶点组成中央部分。",
+      "title": "图态中互信息单配性的禁子图猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042208-F514-GraphStateMMIForbiddenSubgraph",
+  "review_scope": {
+    "boundary_cases": "For small n the universal implication is vacuous when no disjoint MMI witness exists, while the three singleton outer parts force three distinct leaves and the generalized-star edge conditions force the centre to contain an adjacent vertex.",
+    "correspondence": {
+      "conclusion": "The target supplies a finite ordered list of local complementations, a centre and three distinct leaves forming an induced claw, and the singleton-part generalized-star predicate with all other vertices in the centre.",
+      "correspondence": "For English, formula-render-0899 records six statement formulas and seven assumption formulas, all with empty warnings. For Chinese it records six statement formulas and seven assumption formulas, also with empty warnings. The displayed inequality is identical in both locales and has the same strict direction as Lean.",
+      "definitions": "Lean defines local complementation by toggling adjacency exactly for distinct pairs of neighbours, entropy as the rank of the adjacency cut over ZMod 2, and generalized-star parts with nonemptiness, disjointness, coverage, no cross-part edges and a centre edge.",
+      "hypotheses": "The target quantifies every natural number n and every SimpleGraph (Fin n), then assumes an existential triple of pairwise disjoint Finsets satisfying the strict reverse MMI inequality.",
+      "reviewer": "site-review-ROul58d8qX-eX7TQj7cq-z4rO0OcD-L8opvJ0zSWxFE",
+      "scope": "This review covers the registered conjecture and its fixed upstream proof. The six other open questions from the same paper remain separate, with coordinates in §4.4 Observation 8, §4.4 Observation 9, §5 pp. 32–36 and the source-audit list.",
+      "source_statement": "The paper source at §4.4, Conjecture 1, and the immediately preceding §4.3.2 paragraph give the LC-equivalent graph, induced four-star and generalized-star partition. The archive records the K4 notation as the induced K_{1,3} four-star reading used by the frozen target."
+    },
+    "dependencies": "Target.lean imports Mathlib and reproduces the fixed helper definitions. Solution.lean imports the target and the fixed declaration at revision 60e05b8f00446405fcf3d4251896a4c004852ef7, with the full revision SHA on its first line.",
+    "domains": "The graph domain is every finite simple undirected graph represented as SimpleGraph (Fin n); cut matrices use finite subtype indices and ZMod 2, matching the paper's F_2 rank convention.",
+    "nonvacuity": "The four-vertex claw itself has a strict MMI violation on its three singleton leaves: each of the seven relevant nonempty proper subsystem cuts has binary rank one, giving 3 < 4. The fixed theorem covers all finite graphs, and its CI verification remains pending.",
+    "preparer": "site-publication-ab17bfbd120bcdfff351948cd6ffea77372fbcb2",
+    "reviewer": "site-review-ROul58d8qX-eX7TQj7cq-z4rO0OcD-L8opvJ0zSWxFE",
+    "source_sha256": "fc5f0d831e4302d56476b634dd1feb9615e01d127424b7021d67cd3204d993d6",
+    "target_digest": "310b24ecdd831b97844c81fdf9ca654e3705b09760b7e2663434b4d7ee1c0334"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jesus Fuentes",
+      "Cynthia Keeler",
+      "William Munizzi",
+      "Jason Pollack"
+    ],
+    "locator": "arXiv:2511.19585v1, §4.4, Conjecture 1 (Forbidden-Subgraph), printed p. 30 (PDF p. 32).",
+    "path": "README.md",
+    "prior_credit": "Fuentes, Keeler, Munizzi and Pollack derive an induced-four-star requirement for the distinguished MMI instances of generalized star graphs in §4.3.2 and report exhaustive checks up to eight qubits in §4.4. The fixed TrureTuring theorem proves the conjecture for arbitrary finite graphs.",
+    "revision": "ab17bfbd120bcdfff351948cd6ffea77372fbcb2",
+    "sha256": "fc5f0d831e4302d56476b634dd1feb9615e01d127424b7021d67cd3204d993d6"
+  },
+  "source_digest": "fc5f0d831e4302d56476b634dd1feb9615e01d127424b7021d67cd3204d993d6",
+  "sources": {
+    "README.md": {
+      "sha256": "fc5f0d831e4302d56476b634dd1feb9615e01d127424b7021d67cd3204d993d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Local complementation at `v` complements the edges among the neighbours of `v`. -/\ndef fuentesMMILocalComplement {V : Type} (G : SimpleGraph V) (v : V) : SimpleGraph V where\n  Adj a b := a ≠ b ∧ (G.Adj a b ↔ ¬ (G.Adj v a ∧ G.Adj v b))\n  symm := ⟨fun _ _ h => ⟨h.1.symm, by rw [G.adj_comm, and_comm]; exact h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- Local complementation at the vertices of `s`, in order. -/\ndef fuentesMMILocalComplementSeq {V : Type} (G : SimpleGraph V) (s : List V) : SimpleGraph V :=\n  s.foldl fuentesMMILocalComplement G\n\n/-- `c` is adjacent to `i`, `j`, `k`, which are distinct and pairwise non-adjacent. -/\ndef fuentesMMIIsClaw {V : Type} (G : SimpleGraph V) (c i j k : V) : Prop :=\n  G.Adj c i ∧ G.Adj c j ∧ G.Adj c k ∧ i ≠ j ∧ i ≠ k ∧ j ≠ k ∧\n    ¬ G.Adj i j ∧ ¬ G.Adj i k ∧ ¬ G.Adj j k\n\nopen Classical in\n/-- The adjacency block of `G` with rows in `A` and columns outside `A`, over `ZMod 2`. -/\nnoncomputable def fuentesMMICut {V : Type} [DecidableEq V] (G : SimpleGraph V) (A : Finset V) :\n    Matrix {x // x ∈ A} {x // x ∉ A} (ZMod 2) :=\n  (G.adjMatrix (ZMod 2)).submatrix Subtype.val Subtype.val\n\n/-- The graph-state entropy of `A` is the rank of the cut matrix (Fuentes et al., Eq. (2.19)). -/\nnoncomputable def fuentesMMIEntropy {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    (A : Finset V) : ℕ :=\n  (fuentesMMICut G A).rank\n\n/-- An MMI violation is a strict reversal of Eq. (2.5) for three pairwise disjoint subsystems. -/\ndef fuentesMMIViolates {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W) : Prop :=\n  ∃ I J K : Finset W, Disjoint I J ∧ Disjoint I K ∧ Disjoint J K ∧\n    fuentesMMIEntropy G (I ∪ J) + fuentesMMIEntropy G (I ∪ K) + fuentesMMIEntropy G (J ∪ K) <\n      fuentesMMIEntropy G I + fuentesMMIEntropy G J + fuentesMMIEntropy G K +\n        fuentesMMIEntropy G (I ∪ J ∪ K)\n\n/-- The generalized-star partition has centre `C` and nonempty, pairwise disjoint outer parts.\nThe outer parts have no edges between them, and each has an edge to `C`. -/\ndef fuentesMMIIsGeneralizedStar {V : Type} [Fintype V] [DecidableEq V] (H : SimpleGraph V)\n    (C : Finset V) {k : ℕ} (P : Fin k → Finset V) : Prop :=\n  (∀ p, (P p).Nonempty) ∧ (∀ p q, p ≠ q → Disjoint (P p) (P q)) ∧ (∀ p, Disjoint C (P p)) ∧\n    C ∪ Finset.univ.biUnion P = Finset.univ ∧\n      (∀ p q, p ≠ q → ∀ x ∈ P p, ∀ y ∈ P q, ¬ H.Adj x y) ∧\n        (∀ p, ∃ x ∈ P p, ∃ c ∈ C, H.Adj x c)\n\n/-- Conjecture 1 of Fuentes, Keeler, Munizzi and Pollack. Every graph state violating MMI admits\na locally equivalent graph with an induced four-star and the associated generalized-star partition.\nThe leaves form singleton outer parts and the other vertices form the centre. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), fuentesMMIViolates G →\n    ∃ (s : List (Fin n)) (c i j k : Fin n),\n      fuentesMMIIsClaw (fuentesMMILocalComplementSeq G s) c i j k ∧\n        fuentesMMIIsGeneralizedStar (fuentesMMILocalComplementSeq G s)\n          (Finset.univ \\ {i, j, k}) ![{i}, {j}, {k}]\n",
+    "state": "preparing",
+    "target_digest": "310b24ecdd831b97844c81fdf9ca654e3705b09760b7e2663434b4d7ee1c0334"
+  },
+  "target_id": "proposition"
+}

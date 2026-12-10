@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal finite-graph scope includes n below four and disconnected graphs, as does the fixed theorem, so no connectedness hypothesis was silently added.",
+      "clause": "source-conjecture",
+      "conclusion": "The existential conclusion gives an LC representative with an induced four-vertex claw and the generalized-star predicate using the three singleton leaves and the remaining centre.",
+      "definitions": "The paper's graph representation and LC-equivalence are represented by SimpleGraph (Fin n) and a List of local-complementation vertices.",
+      "dependencies": "The source attribution stays with the four paper authors, while the proof credit is kept in the prior-solution reference to the fixed TrureTuring declaration.",
+      "hypotheses": "The antecedent is exactly the existence of pairwise disjoint I, J and K with the strict reversed MMI inequality, with no extra domain restriction.",
+      "nonvacuity": "On the four-vertex claw, each of the seven nonempty proper cuts on unions of its leaves has binary rank one, so the three singleton leaves give 3 < 4. The fixed upstream claim has the same body.",
+      "quantifiers": "The paper says any graph state violating MMI, and Lean universally quantifies n and G before the implication from fuentesMMIViolates G.",
+      "scope_and_credit": "The archive and publication request classify the item as an open-question conjecture from 2025 even though the later fixed Lean theorem proves it; this preserves proposer and solver credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty or full A yields a rectangular cut with zero rank under the same subtype definition, and pivot self-adjacency is excluded by looplessness.",
+      "clause": "entropy-and-local-complementation",
+      "conclusion": "The entropy helper returns the matrix rank and the sequence helper folds the local-complement operation, exactly matching the fixed upstream bodies.",
+      "definitions": "The English and Chinese formulas A\\subseteq V(G), S_G(A), F_2, and V(G)\\setminus A rendered without warnings; Lean uses subtype indices and ZMod 2 for the same binary cut matrix.",
+      "dependencies": "The fixed declaration defines local complementation and its sequence at lines 36–39 and 45–46, and the cut and entropy at lines 186–194. The archived source bodies match the corresponding frozen helpers after identifier renaming and whitespace normalization.",
+      "hypotheses": "The simple graph adjacency relation is symmetric and loopless, and the local-complementation definition leaves edges incident with the pivot unchanged while toggling distinct neighbour pairs.",
+      "nonvacuity": "No formula is dropped by decoding: both locales contain all seven assumption formulas recorded by formula-render-0899, with empty warning arrays.",
+      "quantifiers": "For every finite cut set A the rank is taken on rows indexed by A and columns indexed by its complement, and every listed local complementation is applied in list order.",
+      "scope_and_credit": "These definitions are source interpretation supplied by the paper authors and fixed archive issue reading; they do not transfer authorship of the later formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Finset unions permit empty subsystems subject only to pairwise disjointness, matching the unrestricted source formulation rather than adding nonemptiness.",
+      "clause": "mmi-violation",
+      "conclusion": "The Lean antecedent uses this witness only to derive the LC sequence and star structure required by the conjecture.",
+      "definitions": "The three left terms are entropies of pairwise unions and the four right terms are the individual entropies plus the triple union entropy.",
+      "dependencies": "The fixed declaration lines 196–201 and the frozen Target lines 29–34 have identical arithmetic terms and inequality direction.",
+      "hypotheses": "The inequality is strict and points left less than right, so it is the exact failure direction of the MMI inequality stated in the source.",
+      "nonvacuity": "The three singleton leaves in a four-vertex claw give three pairwise-union cut ranks of one and four individual or triple-union cut ranks of one, hence the strict inequality 3 < 4. Both recorded locale formulas have that direction.",
+      "quantifiers": "I, J and K are existential Finsets and each pair is required disjoint, which is the paper's triple of pairwise disjoint subsystems.",
+      "scope_and_credit": "The paper authors receive the MMI conjecture attribution; the fixed TrureTuring result is cited only as the later formal resolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claw distinctness makes the three singleton parts disjoint, and the generalized-star cover and adjacency clauses expose any impossible empty-centre case.",
+      "clause": "induced-star-partition",
+      "conclusion": "The vector ![{i}, {j}, {k}] fixes exactly three singleton outer parts and Finset.univ \\ {i, j, k} fixes the remaining centre.",
+      "definitions": "The generalized-star predicate requires nonempty pairwise disjoint outer parts, disjointness from the centre, a cover of the vertex set, no cross-part edges and an edge from each part to the centre.",
+      "dependencies": "The induced-star interpretation follows the cited Eq. (4.17) paragraph and the archive issue reading, while the proof is linked to the fixed declaration URL.",
+      "hypotheses": "The source paragraph after Eq. (4.17) identifies the induced four-star and assigns its three leaves to separate outer parts, with other vertices in the centre.",
+      "nonvacuity": "The four-vertex claw gives the required generalized-star predicate with each leaf as a singleton outer part and the centre as the remaining singleton. The fixed theorem has the same conjunction at lines 217–220.",
+      "quantifiers": "The conclusion existentially chooses c, i, j, k and requires their distinctness and all three centre-leaf edges while forbidding every leaf-leaf edge.",
+      "scope_and_credit": "The target records the stronger induced K_{1,3} reading justified by the source paragraph and preserves the original conjecture classification and author attribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d38a60157b567d2dbeb66ea75fc676894c8b633be06566d1eefa88d2c8d45861",
+  "repository": "lean4human/L4H-20261210-042208-F514-GraphStateMMIForbiddenSubgraph",
+  "reviewer_operation": "site-review-ROul58d8qX-eX7TQj7cq-z4rO0OcD-L8opvJ0zSWxFE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source audit locates the conjecture, entropy and MMI definitions, local complementation, generalized-star definition, induced-star paragraph and six independent same-paper questions. The original paper text was checked at the cited sections and the frozen README and Target were checked line by line. In this recheck the four clause excerpts and their Lean fragments are literal contiguous spans of the frozen README.md and Target.lean at the registered source revision. The adjacent intervening definitions in two spans preserve exact source continuity. The archived upstream declarations were compared after identifier renaming and whitespace normalization, including all eight definitions and the fixed result signature.",
+  "source_digest": "fc5f0d831e4302d56476b634dd1feb9615e01d127424b7021d67cd3204d993d6",
+  "target_id": "proposition"
+}
