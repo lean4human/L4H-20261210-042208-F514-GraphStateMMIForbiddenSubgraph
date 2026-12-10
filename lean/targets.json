@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042208-F514-GraphStateMMIForbiddenSubgraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph whose graph state $\\lvert G\\rangle$ violates monogamy of mutual information (MMI). The conjecture asserts that a finite sequence of local complementations transforms $G$ into a graph $H$ containing an induced four-vertex star $K_{1,3}$, and that $H$ is a generalized star for some partition of its vertex set.\n\nIn the partition described by the authors, the three leaves of the induced star form the three singleton outer parts, and all other vertices form the central part.",
+          "title": "The Forbidden-Subgraph Conjecture for Monogamy of Mutual Information in Graph States",
+          "value": "The conjecture gives every graph state that violates MMI a local Clifford representative with an induced four-vertex star, the graph of the four-qubit GHZ state. It connects failure of a quantum entropy inequality to a specific four-vertex pattern."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限无向简单图，其图态 $\\lvert G\\rangle$ 违反互信息单配性（MMI）。猜想断言，经过有限次局部互补后，$G$ 可化为一张含有诱导四顶点星图 $K_{1,3}$ 的图 $H$，且 $H$ 在某个顶点划分下是广义星图。\n\n按作者所述的划分，诱导星图的三片叶子各自构成一个单点外部部分，其余顶点组成中央部分。",
+          "title": "图态中互信息单配性的禁子图猜想",
+          "value": "猜想将量子熵不等式的违反与一个具体的四顶点构形联系起来。每个违反互信息单配性的图态都有一个局部 Clifford 等价表示，其中含有四量子比特 GHZ 态对应的诱导四星。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jesus Fuentes",
+          "Cynthia Keeler",
+          "William Munizzi",
+          "Jason Pollack"
+        ],
+        "locator": "arXiv:2511.19585v1, §4.4, Conjecture 1 (Forbidden-Subgraph), printed p. 30 (PDF p. 32).",
+        "path": "README.md",
+        "prior_credit": "Fuentes, Keeler, Munizzi and Pollack derive an induced-four-star requirement for the distinguished MMI instances of generalized star graphs in §4.3.2 and report exhaustive checks up to eight qubits in §4.4. The fixed TrureTuring theorem proves the conjecture for arbitrary finite graphs.",
+        "revision": "ab17bfbd120bcdfff351948cd6ffea77372fbcb2",
+        "sha256": "fc5f0d831e4302d56476b634dd1feb9615e01d127424b7021d67cd3204d993d6"
+      },
+      "state": "preparing",
+      "target_digest": "310b24ecdd831b97844c81fdf9ca654e3705b09760b7e2663434b4d7ee1c0334"
+    }
+  }
 }
